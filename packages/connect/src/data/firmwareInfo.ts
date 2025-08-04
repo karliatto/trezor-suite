@@ -491,6 +491,8 @@ export const getFirmwareReleaseConfigInfo = (features: Features, firmwareType: F
         throw new Error('Missing Firmware release config release for device');
     }
 
+    // TODO(karliatto): here we are using the latest release but we should use latest safe release if this one is not!!
+    // TODO(karliatto): so we have to use `filterSafeListByFirmware` and maybe also `filterSafeListByBootloader`
     const { release, conditions, firmware_type } = deviceMessageRelease;
     if (!release) {
         throw new Error('Missing Firmware release for device');

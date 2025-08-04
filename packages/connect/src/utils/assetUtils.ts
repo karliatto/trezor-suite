@@ -5,6 +5,7 @@ import {
     FirmwareType,
     VersionArray,
 } from '@trezor/device-utils';
+import { findCompatibleReleaseByFirmwareVersion } from './firmwareUtils';
 
 type FirmwareAssetMap = {
     [device: string]: {
@@ -13,6 +14,15 @@ type FirmwareAssetMap = {
         };
     };
 };
+
+console.log('firmwareAssets', firmwareAssets);
+console.log('firmwareAssets', JSON.stringify(firmwareAssets.t2t1.bitcoinonly, null, 2));
+
+const compatibleRelease = findCompatibleReleaseByFirmwareVersion(
+    firmwareAssets.t2t1.universal,
+    [2, 0, 7],
+);
+console.log('compatibleRelease', compatibleRelease);
 
 export const getReleaseAsset = (
     deviceModel: DeviceModelInternal,
