@@ -1,6 +1,6 @@
 import { createAction } from '@reduxjs/toolkit';
 
-import { downloadAsJsonL, transformToBip329 } from '@suite-common/metadata-utils';
+import { downloadAsJsonL, slip15ToBip329 } from '@suite-common/metadata-utils';
 import { Slip15LikeInput } from '@suite-common/metadata-utils/src/slip15ToBip329';
 import { notificationsActions } from '@suite-common/toast-notifications';
 import { selectDevices } from '@suite-common/wallet-core';
@@ -177,7 +177,7 @@ export const encryptAndSaveMetadata = async ({
 
 export const exportMetadataToBip329File = () => (dispatch: Dispatch, getState: GetState) => {
     const labelForSelectedAccount = selectLabelingDataForSelectedAccount(getState());
-    const labelsToExport = transformToBip329(labelForSelectedAccount as Slip15LikeInput);
+    const labelsToExport = slip15ToBip329(labelForSelectedAccount as Slip15LikeInput);
 
     try {
         downloadAsJsonL(labelsToExport, 'suite_labels_export.jsonl');
