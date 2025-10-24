@@ -1,8 +1,8 @@
 import { createAction } from '@reduxjs/toolkit';
 
-
 import { downloadAsJsonL, slip15ToBip329 } from '@suite-common/metadata-utils';
 import { Slip15LikeInput } from '@suite-common/metadata-utils/src/slip15ToBip329';
+import { createThunk } from '@suite-common/redux-utils';
 import { triggerWebDownloadFile } from '@suite-common/suite-utils';
 import { notificationsActions } from '@suite-common/toast-notifications';
 import { selectDevices } from '@suite-common/wallet-core';
@@ -28,6 +28,8 @@ import type { AbstractMetadataProvider, PasswordManagerState } from 'src/types/s
 import * as metadataUtils from 'src/utils/suite/metadata';
 
 import { getProviderInstance } from './metadataProviderActions';
+
+export const METADATA_MODULE_PREFIX = '@suite/metdata';
 
 export type MetadataAction =
     | { type: typeof METADATA.ENABLE }
@@ -177,21 +179,24 @@ export const encryptAndSaveMetadata = async ({
     return providerInstance.setFileContent(fileName, encrypted);
 };
 
-export const exportMetadataToBip329File = () => (dispatch: Dispatch, getState: GetState) => {
-    const labelForSelectedAccount = selectLabelingDataForSelectedAccount(getState());
-    const labelsToExport = slip15ToBip329(labelForSelectedAccount as Slip15LikeInput);
+export const exportMetadataToBip329File = createThunk<void, void, void>(
+    `${METADATA_MODULE_PREFIX}/exportMetadataToBip329File`,
+    (_, { dispatch, getState }) => {
+        const labelForSelectedAccount = selectLabelingDataForSelectedAccount(getState());
+        const labelsToExport = slip15ToBip329(labelForSelectedAccount as Slip15LikeInput);
 
-    try {
-        downloadAsJsonL(labelsToExport, 'suite_labels_export.jsonl');
-    } catch {
-        dispatch(
-            notificationsActions.addToast({
-                type: 'error',
-                error: 'Exporting labels BIP 329 failed',
-            }),
-        );
-    }
-};
+        try {
+            downloadAsJsonL(labelsToExport, 'suite_labels_export.jsonl');
+        } catch {
+            dispatch(
+                notificationsActions.addToast({
+                    type: 'error',
+                    error: 'Exporting labels BIP 329 failed',
+                }),
+            );
+        }
+    },
+);
 
 export const exportMetadataToLocalFile = () => async (dispatch: Dispatch, getState: GetState) => {
     const providerInstance = dispatch(
