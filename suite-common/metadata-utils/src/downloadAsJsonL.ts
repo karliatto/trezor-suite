@@ -1,3 +1,5 @@
+import { triggerWebDownloadFile } from '@suite-common/suite-utils';
+
 export const downloadAsJsonL = (data: any[], filename: string): void => {
     try {
         // Maps each object to its JSON string representation
@@ -5,15 +7,7 @@ export const downloadAsJsonL = (data: any[], filename: string): void => {
 
         const blob = new Blob([jsonlString], { type: 'application/jsonl' });
 
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-
-        document.body.removeChild(a);
-        URL.revokeObjectURL(a.href);
+        triggerWebDownloadFile(blob, filename);
     } catch (error) {
         throw new Error(`Exporting JSONL failed: ${error}`);
     }
