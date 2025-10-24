@@ -15,6 +15,7 @@ import { Translation, TranslationKey } from 'src/components/suite/Translation';
 import { AccountTypeDescription } from 'src/components/suite/modals/ReduxModal/UserContextModal/AddAccountModal/AccountTypeSelect/AccountTypeDescription';
 import { WalletLayout } from 'src/components/wallet';
 import { useDevice, useDispatch, useSelector } from 'src/hooks/suite';
+import { useLabelingCombined } from 'src/hooks/suite/useLabelingCombined';
 import { useReceiveDisabled } from 'src/hooks/suite/useReceiveDisabled';
 
 import { CoinjoinLogs } from './CoinjoinLogs';
@@ -59,12 +60,14 @@ const DetailsRow = ({ title, description, learnMoreUrl, children }: DetailsRowPr
 );
 
 const Details = () => {
+    const { device, isLocked } = useDevice();
     const selectedAccount = useSelector(state => state.wallet.selectedAccount);
     const { isReceiveDisabled, ReceiveDisabledWrapper } = useReceiveDisabled();
+    const { isMetadataEnabled } = useLabelingCombined({
+        deviceStaticSessionId: device?.state?.staticSessionId,
+    });
 
     const dispatch = useDispatch();
-
-    const { device, isLocked } = useDevice();
 
     if (!device || selectedAccount.status !== 'loaded') {
         return <WalletLayout title="TR_ACCOUNT_DETAILS_HEADER" account={selectedAccount} />;
@@ -82,7 +85,7 @@ const Details = () => {
     const shouldDisplayXpubSection =
         account.networkType === 'bitcoin' || account.networkType === 'cardano';
 
-    const shouldDisplayExportBip329Labels = account.networkType === 'bitcoin';
+    const shouldDisplayExportBip329Labels = account.networkType === 'bitcoin' && isMetadataEnabled;
 
     const handleXpubClick = () => dispatch(showXpub());
 

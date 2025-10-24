@@ -5,6 +5,7 @@ import { initSuiteLocalFirstStorageThunk } from '@trezor/suite-local-first-stora
 
 import * as metadataActions from 'src/actions/suite/metadataActions';
 import * as metadataLabelingActions from 'src/actions/suite/metadataLabelingActions';
+import { selectIsMetadataEnabled } from 'src/reducers/suite/metadataReducer';
 
 import { useDispatch } from './useDispatch';
 import { useSelector } from './useSelector';
@@ -51,6 +52,8 @@ export const useLabelingCombined = ({ deviceStaticSessionId }: UseLabelingCombin
 
     const hasDeviceLocalFirstStorageKeys = device?.localFirstStorageSecret?.evoluKeys !== undefined;
 
+    const isMetadataEnabled = useSelector(selectIsMetadataEnabled);
+
     return {
         /** New Labeling: LocalFirstStorage (Evolu) */
         isLocalFirstStorageEnabled,
@@ -61,6 +64,7 @@ export const useLabelingCombined = ({ deviceStaticSessionId }: UseLabelingCombin
         localFirstDisable,
 
         /** Legacy Labeling */
+        isMetadataEnabled,
         legacyMetadataState,
         legacyEnable,
         legacyDisable,
