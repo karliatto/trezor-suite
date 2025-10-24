@@ -1,4 +1,4 @@
-import { type Slip15LikeInput, transformToBip329 } from '../src/slip15ToBip329';
+import { type Slip15LikeInput, slip15ToBip329 } from '../src/slip15ToBip329';
 
 describe('slip15ToBip329', () => {
     it('transform properly', () => {
@@ -18,7 +18,7 @@ describe('slip15ToBip329', () => {
             },
         };
 
-        const bip329Output = transformToBip329(slip15Example);
+        const bip329Output = slip15ToBip329(slip15Example);
 
         const expectedResult = [
             {

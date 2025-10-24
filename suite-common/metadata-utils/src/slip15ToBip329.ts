@@ -19,10 +19,7 @@ interface Bip329Label {
 }
 
 // Transforms a custom SLIP-15 like wallet label object into an array of BIP-329 label objects.
-export const transformToBip329 = (
-    inputData: Slip15LikeInput,
-    allSpendable = true,
-): Bip329Label[] => {
+export const slip15ToBip329 = (inputData: Slip15LikeInput, allSpendable = true): Bip329Label[] => {
     const bip329Labels: Bip329Label[] = [];
 
     // `outputLabels` -> mapped to BIP-329 'utxo' type
