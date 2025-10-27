@@ -1,6 +1,6 @@
 import { type Slip15LikeInput, slip15ToBip329 } from '../src/slip15ToBip329';
 
-describe('slip15ToBip329', () => {
+describe(slip15ToBip329.name, () => {
     it('transform properly', () => {
         const slip15Example: Slip15LikeInput = {
             version: '1.0.0',
