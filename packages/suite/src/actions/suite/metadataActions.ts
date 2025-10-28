@@ -1,11 +1,10 @@
 import { createAction } from '@reduxjs/toolkit';
 
 import { downloadAsJsonL, slip15ToBip329 } from '@suite-common/metadata-utils';
-import { Slip15LikeInput } from '@suite-common/metadata-utils/src/slip15ToBip329';
 import { createThunk } from '@suite-common/redux-utils';
 import { triggerWebDownloadFile } from '@suite-common/suite-utils';
 import { notificationsActions } from '@suite-common/toast-notifications';
-import { selectDevices } from '@suite-common/wallet-core';
+import { selectDevices, selectSelectedDevice } from '@suite-common/wallet-core';
 import { Account } from '@suite-common/wallet-types';
 import { StaticSessionId } from '@trezor/connect';
 import { createZip } from '@trezor/utils';
@@ -28,6 +27,13 @@ import type { AbstractMetadataProvider, PasswordManagerState } from 'src/types/s
 import * as metadataUtils from 'src/utils/suite/metadata';
 
 import { getProviderInstance } from './metadataProviderActions';
+import {
+    selectAddressLabels,
+    selectOutputLabels,
+    selectWalletLabel,
+    transformToBip329,
+} from '@suite-common/local-first-storage';
+import { selectSelectedAccount } from 'src/reducers/wallet/selectedAccountReducer';
 
 export const METADATA_MODULE_PREFIX = '@suite/metdata';
 
@@ -182,8 +188,50 @@ export const encryptAndSaveMetadata = async ({
 export const exportMetadataToBip329File = createThunk<void, void, void>(
     `${METADATA_MODULE_PREFIX}/exportMetadataToBip329File`,
     (_, { dispatch, getState }) => {
+        console.log('exportMetadataToBip329File action');
+        const device = selectSelectedDevice(getState());
+        console.log('device', device);
+
+        const selectedAccount = selectSelectedAccount(getState());
+        console.log('selectedAccount', selectedAccount);
+
         const labelForSelectedAccount = selectLabelingDataForSelectedAccount(getState());
-        const labelsToExport = slip15ToBip329(labelForSelectedAccount as Slip15LikeInput);
+        console.log('labelForSelectedAccount', labelForSelectedAccount);
+        const labelsToExport = slip15ToBip329(labelForSelectedAccount as AccountLabels);
+        console.log('labelsToExport', labelsToExport);
+
+        const staticSessionId = device?.state?.staticSessionId;
+        if (!staticSessionId) {
+            dispatch(
+                notificationsActions.addToast({
+                    type: 'error',
+                    error: 'Exporting labels BIP 329 failed',
+                }),
+            );
+            return;
+        }
+        // TODO(karliatto): we need to get selectedAccount.
+        const localFirstOutputLabels = selectOutputLabels(getState(), staticSessionId);
+        const localFirstAddressLabels = selectAddressLabels({
+            state: getState(),
+            deviceStaticSessionId: staticSessionId,
+        });
+        const localFirstWalletLabel = selectWalletLabel({
+            state: getState(),
+            deviceStaticSessionId: staticSessionId,
+        });
+
+        console.log('localFirstOutputLabels', localFirstOutputLabels);
+        console.log('localFirstAddressLabels', localFirstAddressLabels);
+        console.log('localFirstWalletLabel', localFirstWalletLabel);
+
+        const localFirstBip329 = transformToBip329(
+            localFirstWalletLabel,
+            localFirstOutputLabels,
+            localFirstAddressLabels,
+            selectedAccount?.descriptor,
+        );
+        console.log('localFirstBip329', localFirstBip329);
 
         try {
             downloadAsJsonL(labelsToExport, 'suite_labels_export.jsonl');

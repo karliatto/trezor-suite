@@ -1,30 +1,16 @@
-export interface Slip15LikeInput {
-    version: string;
-    accountLabel?: string;
-    outputLabels?: {
-        [txid: string]: {
-            [vout: string]: string; // output index as a string
-        };
-    };
-    addressLabels?: {
-        [address: string]: string;
-    };
-}
-
-type Bip329Label = {
-    type: 'tx' | 'addr' | 'wallet' | 'xpub' | 'pubkey' | 'input' | 'output';
-    ref?: string; // The identifier for the object being labeled (e.g., txid, address, txid:vout)
-    label: string; // The label text
-    spendable?: boolean;
-}
+import { AccountLabels, Bip329Label } from '@suite-common/metadata-types';
 
 // Transforms a custom SLIP-15 like wallet label object into an array of BIP-329 label objects.
-export const slip15ToBip329 = (inputData: Slip15LikeInput, allSpendable = true): Bip329Label[] => {
+export const slip15ToBip329 = (inputData: AccountLabels, allSpendable = true): Bip329Label[] => {
+    console.log('slip15ToBip329');
     const bip329Labels: Bip329Label[] = [];
 
     // `outputLabels` -> mapped to BIP-329 'utxo' type
     if (inputData.outputLabels) {
         for (const txid in inputData.outputLabels) {
+            console.log('txid', txid);
+            console.log('inputData.outputLabels', inputData.outputLabels);
+
             if (Object.prototype.hasOwnProperty.call(inputData.outputLabels, txid)) {
                 const outputs = inputData.outputLabels[txid];
                 for (const vout in outputs) {
@@ -47,7 +33,7 @@ export const slip15ToBip329 = (inputData: Slip15LikeInput, allSpendable = true):
             if (Object.prototype.hasOwnProperty.call(inputData.addressLabels, address)) {
                 bip329Labels.push({
                     type: 'addr',
-                    ref: address, // Address reference is the address itself
+                    ref: address,
                     label: inputData.addressLabels[address],
                 });
             }

@@ -21,6 +21,7 @@ import { useReceiveDisabled } from 'src/hooks/suite/useReceiveDisabled';
 import { CoinjoinLogs } from './CoinjoinLogs';
 import { CoinjoinSetup } from './CoinjoinSetup/CoinjoinSetup';
 import { RescanAccount } from './RescanAccount';
+import { selectSuiteFlags } from 'src/selectors/suite/suiteSelectors';
 
 const Heading = styled.h3`
     color: ${({ theme }) => theme.legacy.TYPE_LIGHT_GREY};
@@ -62,6 +63,8 @@ const DetailsRow = ({ title, description, learnMoreUrl, children }: DetailsRowPr
 const Details = () => {
     const { device, isLocked } = useDevice();
     const selectedAccount = useSelector(state => state.wallet.selectedAccount);
+    const { isLocalFirstStorageEnabled } = useSelector(state => selectSuiteFlags(state));
+
     const { isReceiveDisabled, ReceiveDisabledWrapper } = useReceiveDisabled();
     const { isMetadataEnabled } = useLabelingCombined({
         deviceStaticSessionId: device?.state?.staticSessionId,
@@ -85,7 +88,10 @@ const Details = () => {
     const shouldDisplayXpubSection =
         account.networkType === 'bitcoin' || account.networkType === 'cardano';
 
-    const shouldDisplayExportBip329Labels = account.networkType === 'bitcoin' && isMetadataEnabled;
+    console.log('isLocalFirstStorageEnabled', isLocalFirstStorageEnabled);
+    // TODO(karliatto): use also isLocalFirstStorageEnabled.
+    const shouldDisplayExportBip329Labels =
+        account.networkType === 'bitcoin' && (isMetadataEnabled || isLocalFirstStorageEnabled);
 
     const handleXpubClick = () => dispatch(showXpub());
 

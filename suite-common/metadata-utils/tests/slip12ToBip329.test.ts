@@ -1,9 +1,9 @@
-import { type Slip15LikeInput, slip15ToBip329 } from '../src/slip15ToBip329';
+import { AccountLabels } from '@suite-common/metadata-types';
+import { slip15ToBip329 } from '../src/slip15ToBip329';
 
 describe(slip15ToBip329.name, () => {
     it('transform properly', () => {
-        const slip15Example: Slip15LikeInput = {
-            version: '1.0.0',
+        const slip15Example: AccountLabels = {
             accountLabel: 'The first segwit account from all seed',
             outputLabels: {
                 '50e4fa9ebfca7d510feae7226a7d5d046114f54a7918cdd83e40c98d70d17e4d': {
