@@ -1,7 +1,9 @@
 import { useState } from 'react';
 
+
 import { Translation, useTranslation } from '@suite/intl';
 import { Button, Card, Checkbox, Column, H3, Input, Modal, Row, Text } from '@trezor/components';
+import TrezorConnect from '@trezor/connect';
 import { spacings } from '@trezor/theme';
 
 import { SettingsLayout } from 'src/components/settings/SettingsLayout';
@@ -11,19 +13,34 @@ import type { Contact, ContactListRootState } from 'src/reducers/contactList';
 
 const selectContacts = (state: ContactListRootState) => state.contactList.contacts;
 
+const NOSTR_DEFAULT_PATH = "m/44'/1237'/0'/0/0";
+
 const AddContactModal = ({ onClose }: { onClose: () => void }) => {
     const dispatch = useDispatch();
     const { translationString } = useTranslation();
     const [name, setName] = useState('');
-    const [nostrNpub, setNostrNpub] = useState('');
     const [isVerified, setIsVerified] = useState(false);
+    const [isPending, setIsPending] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
-    const handleAdd = () => {
+    const handleAdd = async () => {
+        setIsPending(true);
+        setError(null);
+
+        const result = await TrezorConnect.nostrGetPublicKey({ path: NOSTR_DEFAULT_PATH });
+
+        if (!result.success) {
+            setError(result.payload.error);
+            setIsPending(false);
+
+            return;
+        }
+
         dispatch(
             contactListActions.addContact({
                 id: Date.now().toString(),
                 name: name.trim(),
-                nostrNpub: nostrNpub.trim() || undefined,
+                nostrNpub: result.payload.pubkey,
                 isVerified,
             }),
         );
@@ -38,10 +55,19 @@ const AddContactModal = ({ onClose }: { onClose: () => void }) => {
                 width={480}
                 bottomContent={
                     <>
-                        <Modal.Button onClick={handleAdd} isDisabled={!name.trim()}>
+                        <Modal.Button
+                            onClick={handleAdd}
+                            isDisabled={!name.trim() || isPending}
+                            isLoading={isPending}
+                        >
                             <Translation id="TR_ADD_CONTACT" />
                         </Modal.Button>
-                        <Modal.Button intent="neutral" priority="secondary" onClick={onClose}>
+                        <Modal.Button
+                            intent="neutral"
+                            priority="secondary"
+                            onClick={onClose}
+                            isDisabled={isPending}
+                        >
                             <Translation id="TR_CANCEL" />
                         </Modal.Button>
                     </>
@@ -53,16 +79,16 @@ const AddContactModal = ({ onClose }: { onClose: () => void }) => {
                         value={name}
                         onChange={e => setName(e.target.value)}
                         data-testid="@contact-list/name-input"
+                        isDisabled={isPending}
                     />
-                    <Input
-                        label={translationString('TR_NOSTR_NPUB')}
-                        value={nostrNpub}
-                        onChange={e => setNostrNpub(e.target.value)}
-                        data-testid="@contact-list/nostr-npub-input"
-                    />
-                    <Checkbox isChecked={isVerified} onClick={() => setIsVerified(v => !v)}>
+                    <Checkbox
+                        isChecked={isVerified}
+                        onClick={() => setIsVerified(v => !v)}
+                        isDisabled={isPending}
+                    >
                         <Translation id="TR_VERIFIED" />
                     </Checkbox>
+                    {error && <Text intent="red">{error}</Text>}
                 </Column>
             </Modal.ModalBase>
         </Modal.Backdrop>
@@ -108,9 +134,7 @@ export const SettingsContactList = () => {
                             {contacts.map((contact: Contact) => (
                                 <Row key={contact.id} gap={spacings.md} padding={spacings.md}>
                                     <Column flex="1">
-                                        <Text typographyStyle="body-md-strong">
-                                            {contact.name}
-                                        </Text>
+                                        <Text typographyStyle="body-md-strong">{contact.name}</Text>
                                     </Column>
                                     {contact.isVerified ? (
                                         <Text

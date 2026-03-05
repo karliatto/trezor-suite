@@ -146,6 +146,7 @@ export type GetAddress = {
 export type Address = {
     address: string;
     mac?: string;
+    signature?: string;
 };
 
 export type GetOwnershipId = {
@@ -1439,7 +1440,6 @@ export type EvoluRegistrationRequest = {
 
 export type EvoluGetDelegatedIdentityKey = {
     thp_credential?: string;
-    host_static_public_key?: string;
 };
 
 export type EvoluDelegatedIdentityKey = {
@@ -2145,6 +2145,45 @@ export type DebugMoneroDiagAck = {
     pd: number[];
     data1?: string;
     data2?: string;
+};
+
+export type NostrGetPubkey = {
+    address_n: number[];
+    show_display?: boolean;
+};
+
+export type NostrPubkey = {
+    pubkey: string;
+};
+
+export type NostrTag = {
+    key: string;
+    value?: string;
+    extra: string[];
+};
+
+export type NostrSignEvent = {
+    address_n: number[];
+    created_at: number;
+    kind: number;
+    tags: NostrTag[];
+    content: string;
+};
+
+export type NostrEventSignature = {
+    pubkey: string;
+    id: string;
+    signature: string;
+};
+
+export type NostrVerifyEvent = {
+    pubkey: string;
+    created_at: number;
+    kind: number;
+    tags: NostrTag[];
+    content: string;
+    id: string;
+    signature: string;
 };
 
 export type RippleGetAddress = {
@@ -2890,6 +2929,12 @@ export type MessageType = {
     MoneroLiveRefreshFinalAck: MoneroLiveRefreshFinalAck;
     DebugMoneroDiagRequest: DebugMoneroDiagRequest;
     DebugMoneroDiagAck: DebugMoneroDiagAck;
+    NostrGetPubkey: NostrGetPubkey;
+    NostrPubkey: NostrPubkey;
+    NostrTag: NostrTag;
+    NostrSignEvent: NostrSignEvent;
+    NostrEventSignature: NostrEventSignature;
+    NostrVerifyEvent: NostrVerifyEvent;
     RippleGetAddress: RippleGetAddress;
     RippleAddress: RippleAddress;
     RipplePayment: RipplePayment;
