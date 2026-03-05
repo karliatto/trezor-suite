@@ -56,6 +56,7 @@ import { forgetBluetoothDeviceThunk } from '../actions/bluetooth/bluetoothEraseB
 import * as suiteActions from '../actions/suite/suiteActions';
 import { createDisableLegacyMetadataIfNeeded } from '../actions/suiteSync/disableLegacyMetadateIfNeeded';
 import type { BioAuthState } from '../reducers/bioAuth';
+import type { ContactListState } from '../reducers/contactList';
 import { AppState, TrezorDevice } from '../types/suite';
 
 const connectInitSettings: ConnectInitSettings = {
@@ -324,6 +325,14 @@ export const extraDependencies: ExtraDependenciesStatic = {
             }
 
             return state;
+        },
+        storageLoadContactList: (state: ContactListState, { payload }: StorageLoadAction) => {
+            if (!payload?.contactList) return state;
+
+            return {
+                ...state,
+                contacts: payload.contactList.contacts,
+            };
         },
     },
 };

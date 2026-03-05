@@ -45,6 +45,7 @@ import type { PreloadStoreAction } from 'src/support/suite/preloadStore';
 import { HistoryDep } from 'src/support/suite/suiteRouterHistory';
 
 import { prepareBioAuthReducer } from './bioAuth';
+import { contactListReducer } from './contactList';
 import { desktopReducer } from './desktop';
 import { bluetoothSlice } from '../actions/bluetooth/desktopBluetoothReducer';
 import {
@@ -68,6 +69,7 @@ const rootReducer = combineReducers({
     backup: backupReducers,
     desktop: desktopReducer,
     bioAuth: prepareBioAuthReducer(extraDependencies),
+    contactList: contactListReducer(extraDependencies),
     tokenDefinitions: tokenDefinitionsReducer,
     bluetooth: bluetoothReducer,
     thp: thpReducer,

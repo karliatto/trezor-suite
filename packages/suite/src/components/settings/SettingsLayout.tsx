@@ -57,6 +57,13 @@ const SettingsHeader = () => {
                 callback: () => dispatch(goto('settings-connected-apps', { preserveParams: true })),
             },
             {
+                id: 'settings-contact-list',
+                title: <Translation id="TR_CONTACT_LIST" />,
+                position: 'primary',
+                'data-testid': '@settings/menu/contact-list',
+                callback: () => dispatch(goto('settings-contact-list', { preserveParams: true })),
+            },
+            {
                 id: 'settings-debug',
                 title: <Translation id="TR_DEBUG_SETTINGS" />,
                 position: 'primary',

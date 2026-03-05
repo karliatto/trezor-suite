@@ -115,6 +115,11 @@ export const routes = [
         app: 'settings',
     },
     {
+        name: 'settings-contact-list',
+        pattern: '/settings/contact-list',
+        app: 'settings',
+    },
+    {
         name: 'recovery-index',
         pattern: '/recovery',
         app: 'recovery',

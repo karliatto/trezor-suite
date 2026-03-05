@@ -3496,6 +3496,30 @@ export const messages = defineMessages({
         id: 'TR_CONNECTED_APPS',
         defaultMessage: 'Connected apps',
     },
+    TR_CONTACT_LIST: {
+        id: 'TR_CONTACT_LIST',
+        defaultMessage: 'Contact list',
+    },
+    TR_NO_CONTACTS: {
+        id: 'TR_NO_CONTACTS',
+        defaultMessage: 'No contacts yet',
+    },
+    TR_ADD_CONTACT: {
+        id: 'TR_ADD_CONTACT',
+        defaultMessage: 'Add contact',
+    },
+    TR_VERIFIED: {
+        id: 'TR_VERIFIED',
+        defaultMessage: 'Verified',
+    },
+    TR_NAME: {
+        id: 'TR_NAME',
+        defaultMessage: 'Name',
+    },
+    TR_NOSTR_NPUB: {
+        id: 'TR_NOSTR_NPUB',
+        defaultMessage: 'Nostr npub',
+    },
     TR_ACCOUNT_DETAILS_HEADER: {
         id: 'TR_ACCOUNT_DETAILS_HEADER',
         defaultMessage: 'Account details',

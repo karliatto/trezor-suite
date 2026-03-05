@@ -599,6 +599,18 @@ export const saveFirmwareSettings = () => (_dispatch: Dispatch, getState: GetSta
     );
 };
 
+export const saveContactList = () => (_dispatch: Dispatch, getState: GetState) => {
+    if (!db.isAccessible()) return;
+    const { contactList } = getState();
+
+    db.addItem(
+        'contactList',
+        { contacts: contactList.contacts },
+        'contactList',
+        true,
+    );
+};
+
 export const saveExperimentalFeedback = () => (_dispatch: Dispatch, getState: GetState) => {
     if (!db.isAccessible()) return;
     const { experimentalFeedback } = getState();

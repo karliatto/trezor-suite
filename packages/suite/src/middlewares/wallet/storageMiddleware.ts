@@ -47,6 +47,7 @@ import { walletConnectActions } from '@suite-common/walletconnect';
 
 import { STORAGE, SUITE } from 'src/actions/suite/constants';
 import * as storageActions from 'src/actions/suite/storageActions';
+import { contactListActions } from 'src/reducers/contactList';
 import { GRAPH } from 'src/actions/wallet/constants';
 import * as COINJOIN from 'src/actions/wallet/constants/coinjoinConstants';
 import { db } from 'src/storage';
@@ -282,6 +283,16 @@ const storageMiddleware = (api: MiddlewareAPI<Dispatch, AppState>) => {
 
             if (firmwareActions.setFirmwareChannel.match(action)) {
                 api.dispatch(storageActions.saveFirmwareSettings());
+            }
+
+            if (
+                isAnyOf(
+                    contactListActions.addContact,
+                    contactListActions.updateContact,
+                    contactListActions.removeContact,
+                )(action)
+            ) {
+                api.dispatch(storageActions.saveContactList());
             }
 
             if (isAnyOf(featureUsed, feedbackRequested, feedbackDismissed)(action)) {

@@ -154,4 +154,9 @@ export const webComponents: Record<PageName, LazyExoticComponent<ComponentType>>
             /* webpackChunkName: "settings" */ 'src/views/settings/SettingsConnectedApps/SettingsConnectedApps'
         ).then(({ SettingsConnectedApps }) => ({ default: SettingsConnectedApps })),
     ),
+    'settings-contact-list': lazy(() =>
+        import(
+            /* webpackChunkName: "settings" */ 'src/views/settings/SettingsContactList/SettingsContactList'
+        ).then(({ SettingsContactList }) => ({ default: SettingsContactList })),
+    ),
 };

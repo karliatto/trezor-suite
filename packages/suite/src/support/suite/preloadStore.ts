@@ -55,6 +55,7 @@ export const preloadStore = async () => {
             suiteSyncOwners,
             suiteSyncQuotaManager,
             experimentalFeedback,
+            contactList,
         ] = await Promise.all([
             db.getItemByPK('suiteSettings', 'suite'),
             db.getItemsExtended('devices'),
@@ -84,6 +85,7 @@ export const preloadStore = async () => {
             db.getItemsWithKeys('suiteSyncOwners'),
             db.getItemByPK('suiteSyncQuotaManager', 'suiteSyncQuotaManager'),
             db.getItemByPK('experimentalFeedback', 'experimentalFeedback'),
+            db.getItemByPK('contactList', 'contactList'),
         ]);
 
         return {
@@ -117,6 +119,7 @@ export const preloadStore = async () => {
                 suiteSyncOwners,
                 suiteSyncQuotaManager,
                 experimentalFeedback,
+                contactList,
             },
         } as const;
     } catch (error) {

@@ -8,6 +8,7 @@ import { Earn } from 'src/views/earn';
 import PasswordManagerView from 'src/views/password-manager';
 import { SettingsCoins } from 'src/views/settings/SettingsCoins/SettingsCoins';
 import { SettingsConnectedApps } from 'src/views/settings/SettingsConnectedApps/SettingsConnectedApps';
+import { SettingsContactList } from 'src/views/settings/SettingsContactList/SettingsContactList';
 import { SettingsDebug } from 'src/views/settings/SettingsDebug/SettingsDebug';
 import { SettingsDevice } from 'src/views/settings/SettingsDevice/SettingsDevice';
 import { SettingsGeneral } from 'src/views/settings/SettingsGeneral/SettingsGeneral';
@@ -73,4 +74,5 @@ export const desktopComponents: Record<PageName, ComponentType> = {
     'settings-debug': SettingsDebug,
     'settings-device': SettingsDevice,
     'settings-connected-apps': SettingsConnectedApps,
+    'settings-contact-list': SettingsContactList,
 };
