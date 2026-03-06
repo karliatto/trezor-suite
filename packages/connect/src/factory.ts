@@ -13,6 +13,7 @@ import {
     TrezorConnectEthereum,
     TrezorConnectEvolu,
     TrezorConnectMonero,
+    TrezorConnectNostr,
     TrezorConnectRipple,
     TrezorConnectSolana,
     TrezorConnectStellar,
@@ -50,6 +51,7 @@ const connectCallables = Type.Composite([
     TrezorConnectTezos,
     TrezorConnectTron,
     TrezorConnectEvolu,
+    TrezorConnectNostr,
 ]);
 
 export const connectCallableMethods = Object.keys(connectCallables.properties) as CallMethodKeys[];

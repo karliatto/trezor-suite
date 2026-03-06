@@ -24,10 +24,13 @@ const AddContactModal = ({ onClose }: { onClose: () => void }) => {
     const [error, setError] = useState<string | null>(null);
 
     const handleAdd = async () => {
+        console.log('handleAdd !!!');
         setIsPending(true);
         setError(null);
 
+        console.log('NOSTR_DEFAULT_PATH', NOSTR_DEFAULT_PATH);
         const result = await TrezorConnect.nostrGetPublicKey({ path: NOSTR_DEFAULT_PATH });
+        console.log('result', result);
 
         if (!result.success) {
             setError(result.payload.error);
