@@ -56,6 +56,7 @@ import { UnecoCoinjoinModal } from './UnecoCoinjoinModal';
 import { WalletConnectProposalModal } from './WalletConnectProposalModal';
 import { WalletConnectSwitchAccountModal } from './WalletConnectSwitchAccountModal';
 import { WipeDeviceSuccessModal } from './WipeDeviceSuccessModal';
+import { NostrDmModal } from './NostrDmModal';
 
 /** Modals opened as a result of user action */
 export const UserContextModal = ({ payload }: ReduxModalProps<typeof MODAL.CONTEXT_USER>) => {
@@ -187,6 +188,8 @@ export const UserContextModal = ({ payload }: ReduxModalProps<typeof MODAL.CONTE
             return <TxSimulationModal />;
         case 'wipe-device-success':
             return <WipeDeviceSuccessModal />;
+        case 'nostr-dm-received':
+            return <NostrDmModal {...payload} />;
         default:
             return exhaustive(payload);
     }

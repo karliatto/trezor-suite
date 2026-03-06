@@ -212,4 +212,23 @@ export type UserContextPayload =
       }
     | {
           type: 'wipe-device-success';
+      }
+    | {
+          type: 'nostr-dm-received';
+          event: {
+              id: string;
+              pubkey: string;
+              created_at: number;
+              kind: number;
+              tags: string[][];
+              sig: string;
+          };
+          rumor: {
+              id: string;
+              pubkey: string;
+              created_at: number;
+              kind: number;
+              tags: string[][];
+              content: string;
+          } | null;
       };

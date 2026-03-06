@@ -44,7 +44,6 @@ import { ethereumVerifyMessage } from './ethereumVerifyMessage';
 import { evoluGetDelegatedIdentityKey } from './evoluGetDelegatedIdentityKey';
 import { evoluGetNode } from './evoluGetNode';
 import { evoluSignRegistrationRequest } from './evoluSignRegistrationRequest';
-import { nostrGetPublicKey } from './nostr/nostrGetPublicKey';
 import { firmwareUpdate } from './firmwareUpdate';
 import { getAccountDescriptor } from './getAccountDescriptor';
 import { getAccountInfo } from './getAccountInfo';
@@ -63,6 +62,8 @@ import { moneroGetAddress } from './moneroGetAddress';
 import { moneroGetWatchKey } from './moneroGetWatchKey';
 import { moneroKeyImageSync } from './moneroKeyImageSync';
 import { moneroSignTransaction } from './moneroSignTransaction';
+import { nostrGetPublicKey } from './nostr/nostrGetPublicKey';
+import { nostrSignEvent } from './nostr/nostrSignEvent';
 import { off } from './off';
 import { on } from './on';
 import { pushTransaction } from './pushTransaction';
@@ -438,6 +439,9 @@ export type TrezorConnectEvolu = Static<typeof TrezorConnectEvolu>;
 export const TrezorConnectNostr = Type.Object({
     // For internal use, no public documentation.
     nostrGetPublicKey: Type.Unsafe<typeof nostrGetPublicKey>(),
+
+    // For internal use, no public documentation.
+    nostrSignEvent: Type.Unsafe<typeof nostrSignEvent>(),
 });
 export type TrezorConnectNostr = Static<typeof TrezorConnectNostr>;
 

@@ -1,11 +1,17 @@
 import { createReducerWithExtraDeps } from '@suite-common/redux-utils';
 import { createAction } from '@reduxjs/toolkit';
 
+export type ContactVerification = {
+    id: string;
+    pubkey: string;
+    signature: string;
+};
+
 export type Contact = {
     id: string;
     name: string;
     nostrNpub?: string;
-    isVerified: boolean;
+    verification: ContactVerification | null;
 };
 
 export type ContactListState = {

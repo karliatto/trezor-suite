@@ -18,6 +18,7 @@ import { bluetoothOnDeviceConnectedThunk } from 'src/actions/bluetooth/bluetooth
 import * as languageActions from 'src/actions/settings/languageActions';
 import * as bioAuthThunks from 'src/actions/suite/bioAuthThunks';
 import * as modalActions from 'src/actions/suite/modalActions';
+import { initNostrThunk } from 'src/actions/suite/nostrThunks';
 import * as routerActions from 'src/actions/suite/routerActions';
 import { markDeviceAsRecentlyConnectedThunk } from 'src/actions/wallet/markDeviceAsRecentlyConnectedThunk';
 import type { Dispatch, GetState } from 'src/types/suite';
@@ -139,6 +140,8 @@ export const init = () => async (dispatch: Dispatch, getState: GetState) => {
     if (isDesktop()) {
         dispatch(bioAuthThunks.init());
     }
-    // 16. backend connected, suite is ready to use
+    // 16. init nostr relay subscription
+    dispatch(initNostrThunk());
+    // 17. backend connected, suite is ready to use
     dispatch(onSuiteReady());
 };
